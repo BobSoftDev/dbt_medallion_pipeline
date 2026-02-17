@@ -1,0 +1,20 @@
+name: 'dbt_medallion_pipeline'
+version: '1.0.0'
+config-version: 2
+profile: 'databricks_profile'
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["data"]
+
+models:
+  dbt_medallion_pipeline:
+    bronze:
+      +materialized: view
+      +schema: bronze
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +catalog: dbt_project_catalog
+      +schema: gold
